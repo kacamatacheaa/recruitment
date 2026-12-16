@@ -1,4 +1,8 @@
-<!DOCTYPE html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tes seleksi karyawan | Kacamata Cheaa Optical</title>
+<!DOCTYPE html><html lang="id"><head>
+<script>
+// TEMPEL alamat Web App dari Apps Script di antara tanda kutip (berakhiran /exec)
+const ALAMAT_SERVER = "";
+</script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tes seleksi karyawan | Kacamata Cheaa Optical</title>
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Tes seleksi karyawan Kacamata Cheaa Optical.">
 <link rel="icon" href="/favicon.png">
@@ -12,7 +16,7 @@ h1{font-size:clamp(32px,7vw,50px)}h2{font-size:26px}h3{font-size:19px}p{margin:1
 .band{padding:clamp(28px,5vw,56px) max(5vw,16px)}.in{max-width:760px;margin:auto}.top{background:var(--deep);color:#fff}
 button{font:600 16px/1.2 Inter,system-ui,sans-serif;min-height:48px;padding:12px 22px;border:2px solid var(--act);border-radius:8px;background:var(--act);color:var(--onact);cursor:pointer}
 button.alt{background:none;color:var(--act)}:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
-input[type=text],textarea{width:100%;font:16px/1.4 Inter,system-ui,sans-serif;padding:12px;border:1.5px solid var(--mut);border-radius:8px;background:var(--bg);color:var(--ink)}
+input[type=text],input[type=tel],textarea{width:100%;font:16px/1.4 Inter,system-ui,sans-serif;padding:12px;border:1.5px solid var(--mut);border-radius:8px;background:var(--bg);color:var(--ink)}
 .err{color:var(--bad);font-weight:600}.mut{color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -26,15 +30,14 @@ fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:22px 0}le
 .fig{width:40px;height:40px;vertical-align:middle;margin-right:8px}.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}#kode{height:150px;font:14px/1.4 ui-monospace,monospace;overflow-wrap:anywhere}
 </style>
 <section id="awal" class="band top"><div class="in"><p><b>Kacamata Cheaa Optical</b></p><h1>Tes seleksi karyawan</h1><p>Enam bagian, sekitar 40 menit. Siapkan tempat tenang, internet stabil, dan kertas coretan.</p><ul class="list" id="daftar"></ul></div></section>
-<section id="form" class="band"><div class="in"><h2>Sebelum mulai</h2>
-<p>Waktu tiap bagian berjalan sejak kamu menekan Mulai dan tidak bisa dijeda. Setelah bagian selesai, kamu tidak bisa kembali. Jika halaman tertutup, buka lagi di perangkat dan browser yang sama untuk melanjutkan.</p>
-<p>Tes ini dibuat sendiri oleh Kacamata Cheaa Optical dan bukan psikotes resmi. Yang tercatat: nama, jawaban, lama pengerjaan, dan berapa kali kamu meninggalkan halaman ini. Data itu hanya dikirim jika kamu sendiri mengirimkan kode hasil di akhir tes.</p>
+<section id="form" class="band"><div class="in">
 <label for="nama"><b>Nama lengkap</b></label><input type="text" id="nama" maxlength="60" autocomplete="name">
-<label class="ck"><input type="checkbox" id="setuju"><span>Saya mengerjakan tes ini sendiri dan setuju hasilnya dipakai untuk proses seleksi.</span></label>
+<p></p><label for="wa"><b>Nomor WA</b></label><input type="tel" id="wa" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="08…">
+<label class="ck"><input type="checkbox" id="setuju"><span>Saya mengerjakan tes ini sendiri. Saya setuju nama, nomor WA, jawaban, lama pengerjaan, dan jumlah keluar dari halaman tes dikirim ke Kacamata Cheaa Optical untuk proses seleksi.</span></label>
 <p class="err" id="galat" role="alert"></p><button id="mulai">Lanjut</button></div></section>
-<section id="intro" class="band" hidden><div class="in"><p class="mut" id="ike"></p><h2 id="ijudul"></h2><p id="idesk"></p><p id="icontoh"></p><p><b id="iwaktu"></b></p><button id="gas">Mulai</button></div></section>
+<section id="intro" class="band" hidden><div class="in"><p class="mut" id="ike"></p><h2 id="ijudul"></h2><p id="idesk"></p><p id="icontoh"></p><p><b id="iwaktu"></b></p><p class="mut" id="iatur"></p><button id="gas">Mulai</button></div></section>
 <section id="kerja" hidden><div class="bar"><div><span id="knama"></span><b id="jam" role="timer"></b></div></div><div class="band"><div class="in"><div id="soal"></div><p class="err" id="sisa" role="alert"></p><button id="lanjut">Selesai bagian ini</button></div></div></section>
-<section id="akhir" hidden><div class="band top"><div class="in"><h1>Tinggal satu langkah</h1><p>Hasilmu belum terkirim. Salin kode di bawah, lalu kirim dengan membalas email undangan tes.</p></div></div><div class="band"><div class="in"><label for="kode"><b>Kode hasil</b></label><textarea id="kode" readonly></textarea><div class="row"><button id="salin">Salin kode</button></div><p id="info" role="status"></p><p>Salin seluruhnya, dari PSI1 sampai END. Jangan ubah isinya, karena kode yang berubah tidak bisa dibaca.</p></div></div></section>
+<section id="akhir" hidden><div class="band top"><div class="in"><h1 id="ajudul"></h1><p id="apesan" role="status"></p></div></div><div class="band" id="cadangan" hidden><div class="in"><button id="ulang">Kirim ulang</button><p>Kalau tetap gagal, salin kode ini dan kirim dengan membalas email undangan tes.</p><label for="kode"><b>Kode hasil</b></label><textarea id="kode" readonly></textarea><div class="row"><button id="salin" class="alt">Salin kode</button></div><p id="info" role="status"></p></div></div></section>
 <script>{
 const poly=(n,f)=>{let p=[];for(let i=0;i<n;i++){const a=-Math.PI/2+i*2*Math.PI/n;p.push((20+16*Math.cos(a)).toFixed(1)+','+(20+16*Math.sin(a)).toFixed(1))}return `<svg class="fig" viewBox="0 0 40 40" role="img" aria-label="Segi ${n} ${f?'terisi':'kosong'}"><polygon points="${p.join(' ')}" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="2.5"/></svg>`};
 const PAIR=[["48201937","48201937"],["70613852","70618352"],["Jl. Melati No. 17B","Jl. Melati No. 17B"],["INV-20931-KA","INV-20931-AK"],["Suryaningrat","Suryaningrat"],["0813-5520-7746","0813-5502-7746"],["Rp1.275.000","Rp1.275.000"],["Kristianto W.","Kristianto W."],["QX7-448-RMN","QX7-448-RNM"],["93175064","93175064"],["Wahyuningsih","Wahyunigsih"],["14/08/2025","14/08/2025"],["Blok C2 / 109","Blok C2 / 109"],["55832617","55832671"],["Abdurrahman Hakim","Abdurrahman Hakim"],["BTR-6690-0218","BTR-6690-0218"],["Rp3.840.500","Rp3.845.000"],["Pramudya Wardhana","Pramudya Wardana"],["60297714","60297714"],["LM-38-TTV-512","LM-38-TVT-512"]];
@@ -82,22 +85,29 @@ const SEC=[
 ];
 const sum=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return(h>>>0).toString(36)};
 
-const $=i=>document.getElementById(i),K="tes-seleksi-1";let S=null,tick=0;
+const $=i=>document.getElementById(i),K="tes-seleksi-2";let S=null,tick=0;
 const load=()=>{try{return JSON.parse(localStorage.getItem(K))}catch{return null}},save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch{}};
 const show=(...a)=>{for(const i of["awal","form","intro","kerja","akhir"])$(i).hidden=!a.includes(i);scrollTo(0,0)};
 $("daftar").innerHTML=SEC.map(s=>`<li><span>${s.n}</span><span>${s.q.length} soal, ${s.min?s.min+" menit":"tanpa batas waktu"}</span></li>`).join("");
-const intro=()=>{const s=SEC[S.i];$("ike").textContent=`Bagian ${S.i+1} dari ${SEC.length}`;$("ijudul").textContent=s.n;$("idesk").textContent=s.d;$("icontoh").textContent=s.ex;$("iwaktu").textContent=`${s.q.length} soal, ${s.min?s.min+" menit":"tanpa batas waktu"}`;show("intro")};
+const intro=()=>{const s=SEC[S.i];$("ike").textContent=`Bagian ${S.i+1} dari ${SEC.length}`;$("ijudul").textContent=s.n;$("idesk").textContent=s.d;$("icontoh").textContent=s.ex;$("iwaktu").textContent=`${s.q.length} soal, ${s.min?s.min+" menit":"tanpa batas waktu"}`;$("iatur").textContent=(s.min?"Waktu berjalan setelah kamu menekan Mulai dan tidak bisa dijeda. ":"")+"Setelah bagian ini selesai, kamu tidak bisa kembali.";show("intro")};
 const jam=()=>{const s=SEC[S.i];if(!s||!S.t)return;if(!s.min){$("jam").textContent="";return}const r=Math.ceil((S.t+s.min*6e4-Date.now())/1e3);if(r<=0)return tutup();$("jam").textContent=Math.floor(r/60)+":"+String(r%60).padStart(2,"0");$("jam").className=r<=30?"low":""};
 const buka=()=>{const s=SEC[S.i];$("knama").textContent=s.n;$("sisa").textContent="";$("lanjut").textContent="Selesai bagian ini";
 $("soal").innerHTML=s.q.map((q,n)=>`<fieldset class="${q[2]===2?"two":""}"><legend>${n+1}. ${q[2]===2?`<span class="pair"><span>${q[0][0]}</span><span>${q[0][1]}</span></span>`:q[0]}</legend><div class="op">${q[1].map((o,k)=>`<label><input type="radio" name="q${n}" id="q${n}_${k}" value="${k}" ${S.a[S.i][n]===String(k)?"checked":""}><span>${o}</span></label>`).join("")}</div></fieldset>`).join("");
 show("kerja");clearInterval(tick);tick=setInterval(jam,500);jam()};
 const tutup=()=>{clearInterval(tick);const s=SEC[S.i],d=Math.round((Date.now()-S.t)/1e3);S.d[S.i]=s.min?Math.min(d,s.min*60):d;S.t=0;S.i++;save();S.i<SEC.length?intro():akhir()};
-const akhir=()=>{if(!S.k){const j=JSON.stringify({n:S.n,s:S.s,a:S.a.map(x=>x.join("")),d:S.d,p:S.p}),b=btoa(String.fromCharCode(...new TextEncoder().encode(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=/g,"");S.k=`PSI1.${b}.${sum(b)}.END`;save()}$("kode").value=S.k;show("akhir")};
-$("mulai").onclick=()=>{const n=$("nama").value.trim();if(n.length<3||!$("setuju").checked){$("galat").textContent=n.length<3?"Isi nama lengkapmu dulu.":"Centang persetujuan dulu.";return}S={n,s:Date.now(),i:0,t:0,p:0,a:SEC.map(s=>s.q.map(()=>"-")),d:[]};save();intro()};
+const layar=(j,p,c)=>{$("ajudul").textContent=j;$("apesan").textContent=p;$("cadangan").hidden=!c;show("akhir")};
+const beres=()=>layar("Terima kasih, hasilmu sudah terkirim","Kamu boleh menutup halaman ini. Kami akan menghubungi lewat nomor WA yang kamu tulis jika ada tahap berikutnya.",false);
+const kirim=async()=>{if(!ALAMAT_SERVER)throw 0;const c=new AbortController(),t=setTimeout(()=>c.abort(),30000);try{const h=await fetch(ALAMAT_SERVER,{method:"POST",body:JSON.stringify({id:S.id,nama:S.n,wa:S.w,mulai:S.s,jawaban:S.a.map(x=>x.join("")),durasi:S.d,keluar:S.p}),signal:c.signal});if((await h.json()).ok!==true)throw 0}finally{clearTimeout(t)}};
+const akhir=async()=>{if(S.ok)return beres();const j=JSON.stringify({n:S.n,s:S.s,a:S.a.map(x=>x.join("")),d:S.d,p:S.p}),b=btoa(String.fromCharCode(...new TextEncoder().encode(j))).replace(/\+/g,"-").replace(/\//g,"_").replace(/=/g,"");$("kode").value=`PSI1.${b}.${sum(b)}.END`;
+layar("Mengirim hasil…","Jangan tutup halaman ini dulu.",false);
+for(let n=0;n<3;n++){try{await kirim();S={ok:1,i:99,t:0,a:[]};save();return beres()}catch{if(!ALAMAT_SERVER)break;if(n<2)await new Promise(z=>setTimeout(z,2000*(n+1)))}}
+layar("Hasil belum terkirim","Jawabanmu masih tersimpan di perangkat ini. Periksa internet, lalu tekan Kirim ulang.",true)};
+$("ulang").onclick=akhir;
+$("mulai").onclick=()=>{const n=$("nama").value.trim(),w=$("wa").value.replace(/\D/g,"").replace(/^0/,"62").replace(/^8/,"628"),g=n.length<3?"Isi nama lengkapmu dulu.":!/^628\d{7,11}$/.test(w)?"Nomor WA belum benar. Contoh: 081234567890.":!$("setuju").checked?"Centang persetujuan dulu.":"";$("galat").textContent=g;if(g)return;S={id:Date.now().toString(36)+Math.random().toString(36).slice(2,10),n,w,s:Date.now(),i:0,t:0,p:0,a:SEC.map(s=>s.q.map(()=>"-")),d:[]};save();intro()};
 $("gas").onclick=()=>{S.t=Date.now();save();buka()};
 $("soal").onchange=e=>{S.a[S.i][+e.target.name.slice(1)]=e.target.value;save();$("sisa").textContent="";$("lanjut").textContent="Selesai bagian ini"};
 $("lanjut").onclick=()=>{const k=S.a[S.i].filter(x=>x==="-").length;if(k&&!$("sisa").textContent){$("sisa").textContent=`Masih ada ${k} soal yang belum dijawab. Tekan sekali lagi untuk tetap lanjut.`;$("lanjut").textContent="Tetap lanjut";return}tutup()};
-$("salin").onclick=async()=>{try{await navigator.clipboard.writeText(S.k);$("info").textContent="Kode tersalin. Sekarang tempel di balasan email."}catch{$("kode").focus();$("kode").select();$("info").textContent="Kode sudah ditandai. Tekan lama lalu pilih Salin."}};
+$("salin").onclick=async()=>{try{await navigator.clipboard.writeText($("kode").value);$("info").textContent="Kode tersalin. Sekarang tempel di balasan email."}catch{$("kode").focus();$("kode").select();$("info").textContent="Kode sudah ditandai. Tekan lama lalu pilih Salin."}};
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&S&&S.t){S.p++;save()}});
 S=load();if(S&&S.a){if(S.i>=SEC.length)akhir();else if(S.t)buka();else intro()}
 }</script></body></html>
