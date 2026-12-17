@@ -3,33 +3,34 @@
 // TEMPEL alamat Web App dari Apps Script di antara tanda kutip (berakhiran /exec)
 const ALAMAT_SERVER = "https://script.google.com/macros/s/AKfycbytNz3CfPptMRgQQwWGCmMgoQJ8urGQbMRygNHmxRLUA7enY18kv4ha-_dWs1hGPEmD/exec";
 </script><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tes seleksi karyawan | Kacamata Cheaa Optical</title>
+<meta name="theme-color" content="#c2f6ff">
 <meta name="robots" content="noindex,nofollow">
 <meta name="description" content="Tes seleksi karyawan Kacamata Cheaa Optical.">
 <link rel="icon" href="/favicon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@700&family=Inter:wght@400;600&display=swap">
-<style>:root{color-scheme:light dark;--bg:light-dark(#fff,#071f1b);--ink:light-dark(#10211e,#eaf3ee);--mut:light-dark(#51635f,#a3b9b2);--line:light-dark(#cbd8d3,#2b4a43);--deep:#00463c;--lime:#e6f5c8;--pick:light-dark(#e6f5c8,#12493f);--act:light-dark(#00463c,#e6f5c8);--onact:light-dark(#fff,#00352d);--bad:light-dark(#b5301a,#ff9583)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+<style>/* Warna Cheaa: biru muda, pink pastel, lime, putih. Selalu tampil terang. */
+:root{color-scheme:light;--bg:#fff;--ink:#2d2a33;--mut:#625c6b;--line:#d5e9ee;--blue:#c2f6ff;--pink:#fde3ec;--pinkD:#f7b6cc;--lime:#dcf26b;--limeD:#b9d335;--pick:#c2f6ff;--act:#1f6aa5;--bad:#a82323}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;font-weight:700;line-height:1.1;margin:0}
 h1{font-size:clamp(32px,7vw,50px)}h2{font-size:26px}h3{font-size:19px}p{margin:10px 0;max-width:66ch}
-.band{padding:clamp(28px,5vw,56px) max(5vw,16px)}.in{max-width:760px;margin:auto}.top{background:var(--deep);color:#fff}
-button{font:600 16px/1.2 Inter,system-ui,sans-serif;min-height:48px;padding:12px 22px;border:2px solid var(--act);border-radius:8px;background:var(--act);color:var(--onact);cursor:pointer}
-button:disabled{opacity:.6;cursor:wait}button.alt{background:none;color:var(--act)}:focus-visible{outline:3px solid #ff6f59;outline-offset:2px}
-input[type=text],input[type=tel],textarea{width:100%;font:16px/1.4 Inter,system-ui,sans-serif;padding:12px;border:1.5px solid var(--mut);border-radius:8px;background:var(--bg);color:var(--ink)}
+.band{padding:clamp(28px,5vw,56px) max(5vw,16px)}.in{max-width:760px;margin:auto}.top{background:var(--blue);color:var(--ink)}
+button{font:600 16px/1.2 Inter,system-ui,sans-serif;min-height:48px;padding:12px 22px;border:2px solid var(--limeD);border-radius:14px;background:var(--lime);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.6;cursor:wait}button.alt{background:#fff;border-color:#8fc6d3}:focus-visible{outline:3px solid #1f6aa5;outline-offset:2px}
+input[type=text],input[type=tel],textarea{width:100%;font:16px/1.4 Inter,system-ui,sans-serif;padding:12px;border:1.5px solid var(--mut);border-radius:12px;background:var(--bg);color:var(--ink)}
 .err{color:var(--bad);font-weight:600}.mut{color:var(--mut)}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 <style>
 .list{list-style:none;padding:0;margin:20px 0}.list li{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
-.top .list li{border-color:#2f6b61}.top p{color:#dcebe5}.ck{display:flex;gap:12px;margin:18px 0}.ck input{width:24px;height:24px;flex:none;accent-color:#00463c}
-.bar{position:sticky;top:0;z-index:2;background:var(--deep);color:#fff;padding:10px max(5vw,16px)}.bar div{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.bar b{font-size:22px;font-variant-numeric:tabular-nums}.bar b.low{background:#ff6f59;color:#210600;border-radius:6px;padding:0 8px}
+.top .list{background:#fff;border-radius:20px;padding:6px 18px;box-shadow:0 4px 14px rgba(45,42,51,.08)}.top .list li:last-child{border:0}.logo{display:block;width:min(280px,72vw);height:auto;margin:0 auto 18px}.ck{display:flex;gap:12px;margin:18px 0}.ck input{width:24px;height:24px;flex:none;accent-color:#1f6aa5}
+.bar{position:sticky;top:0;z-index:2;background:var(--pink);border-bottom:2px solid var(--pinkD);padding:10px max(5vw,16px)}.bar div{max-width:760px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:12px}.bar b{font-size:22px;font-variant-numeric:tabular-nums}.bar b.low{background:#a82323;color:#fff;border-radius:6px;padding:0 8px}
 fieldset{border:0;border-bottom:1px solid var(--line);margin:0;padding:22px 0}legend{float:left;width:100%;font-weight:600;font-size:17px;margin-bottom:12px}
-.op{clear:both;display:grid;gap:8px}.op label{display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 14px;border:1.5px solid var(--line);border-radius:8px;cursor:pointer}.op label:has(:checked){background:var(--pick);border-color:var(--act)}.op input{width:20px;height:20px;flex:none;accent-color:#00463c}
+.op{clear:both;display:grid;gap:8px}.op label{display:flex;align-items:center;gap:12px;min-height:46px;padding:8px 14px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer}.op label:has(:checked){background:var(--pick);border-color:var(--act)}.op input{width:20px;height:20px;flex:none;accent-color:#1f6aa5}
 .two .op{grid-template-columns:1fr 1fr}.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px;font-variant-numeric:tabular-nums}
 .fig{width:40px;height:40px;vertical-align:middle;margin-right:8px}.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}#kode{height:150px;font:14px/1.4 ui-monospace,monospace;overflow-wrap:anywhere}
 </style>
-<section id="awal" class="band top"><div class="in"><p><b>Kacamata Cheaa Optical</b></p><h1>Tes seleksi karyawan</h1><p>Enam bagian, sekitar 40 menit. Siapkan tempat tenang, internet stabil, dan kertas coretan.</p><ul class="list" id="daftar"></ul></div></section>
+<section id="awal" class="band top"><div class="in"><img class="logo" src="/logo.png" width="780" height="492" alt="Kacamata Cheaa Optical"><h1>Tes seleksi karyawan</h1><p>Enam bagian, sekitar 40 menit. Siapkan tempat tenang, internet stabil, dan kertas coretan.</p><ul class="list" id="daftar"></ul></div></section>
 <section id="form" class="band"><div class="in">
 <label for="nama"><b>Nama lengkap</b></label><input type="text" id="nama" maxlength="60" autocomplete="name">
 <p></p><label for="wa"><b>Nomor WA</b></label><input type="tel" id="wa" maxlength="20" inputmode="tel" autocomplete="tel" placeholder="08…"><p class="mut">Pakai nomor yang kamu tulis di lamaran.</p>
